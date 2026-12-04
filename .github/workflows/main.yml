@@ -34,11 +34,12 @@ jobs:
 
       - name: Build Signed Release APK and AAB
         env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -XX:+HeapDumpOnOutOfMemoryError"
           KEYSTORE_PATH: ${{ runner.temp }}/hyperdeck-release.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
 
       - name: Upload Release Artifacts
         uses: actions/upload-artifact@v4
