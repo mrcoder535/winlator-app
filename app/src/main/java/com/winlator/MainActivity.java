@@ -192,7 +192,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         this.openFileCallback = openFileCallback;
     }
 
-    private boolean requestAppPermissions() {
+     private boolean requestAppPermissions() {
+        if (android.os.Build.VERSION.SDK_INT >= 33) return false;
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) return false;
 
@@ -200,6 +201,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         ActivityCompat.requestPermissions(this, permissions, PERMISSION_WRITE_EXTERNAL_STORAGE_REQUEST_CODE);
         return true;
     }
+
     
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
